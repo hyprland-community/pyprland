@@ -43,7 +43,7 @@ jobs:
             extra-platforms = aarch64-linux
 
       - name: "Cachix Setup"
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           authToken: ${{ secrets.CACHIX_TOKEN }}
           name: hyprland-community
