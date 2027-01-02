@@ -14,12 +14,13 @@ class Extension(Plugin, environments=[Environment.HYPRLAND]):
         ConfigField("name", str, default="minimized", description="Default special workspace name", category="basic"),
     )
 
-    async def run_toggle_special(self, special_workspace: str = "minimized") -> None:
-        """[name] Toggles switching the focused window to the special workspace "name" (default: minimized).
+    async def run_toggle_special(self, special_workspace: str = "") -> None:
+        """[name] Toggles switching the focused window to the special workspace "name" (default: the configured name).
 
         Args:
-            special_workspace: The special workspace name
+            special_workspace: The special workspace name, defaults to the "name" option
         """
+        special_workspace = special_workspace or self.get_config_str("name")
         aw = cast("dict", await self.backend.execute_json("activewindow"))
         wid = aw["workspace"].get("id")
         if wid is None or wid < 1:  # special workspace

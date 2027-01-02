@@ -36,3 +36,15 @@ async def test_run_toggle_special_restore(extension):
         "togglespecialworkspace minimized",
         "focuswindow address:0x123",
     ]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("config", "expected"), [({"name": "stash"}, "stash"), ({}, "minimized")])
+async def test_run_toggle_special_default_name(config, expected):
+    # Without an argument, the "name" option is used
+    extension = make_extension(Extension, config=config)
+    extension.backend.execute_json.return_value = {"address": "0x123", "workspace": {"id": 1}}
+
+    await extension.run_toggle_special()
+
+    extension.backend.move_window_to_workspace.assert_called_with("0x123", f"special:{expected}")
