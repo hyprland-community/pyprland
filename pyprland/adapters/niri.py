@@ -322,7 +322,9 @@ class NiriBackend(EnvironmentBackend):
             self._known_windows = {w["id"]: w.get("is_floating", False) for w in data.get("windows", []) if "id" in w}
             return []
         if name == "event_niri_window_closed":
-            self._known_windows.pop(data.get("id"), None)
+            window_id = data.get("id")
+            if window_id is not None:
+                self._known_windows.pop(window_id, None)
             return []
         if name == "event_niri_workspaces_changed":
             return self._diff_outputs(data.get("workspaces", []))
@@ -495,7 +497,7 @@ class NiriBackend(EnvironmentBackend):
             log.warning("Could not resolve Niri monitors: %s", e)
             return self._workspace_outputs or {}, self._monitor_ids or {}
 
-        return self._workspace_outputs, self._monitor_ids
+        return self._workspace_outputs or {}, self._monitor_ids or {}
 
     def _map_niri_client(
         self,

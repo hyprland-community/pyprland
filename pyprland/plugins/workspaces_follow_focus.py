@@ -2,7 +2,7 @@
 
 import asyncio
 
-from ..models import Environment
+from ..models import Environment, MonitorInfo
 from ..validation import ConfigField, ConfigItems
 from .interface import Plugin
 
@@ -26,7 +26,7 @@ class Extension(Plugin, environments=[Environment.HYPRLAND]):
             self._pending_task.cancel()
         self._pending_task = asyncio.create_task(self._handle_focusedmon(screenid_name))
 
-    async def busy_workspaces(self, focused_monitor: dict | None = None) -> set[int]:
+    async def busy_workspaces(self, focused_monitor: MonitorInfo | None = None) -> set[int]:
         """Returns a set of workspaces that are currently in use on other monitors.
 
         Args:

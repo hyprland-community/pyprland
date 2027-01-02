@@ -282,7 +282,7 @@ class TransitionsMixin:
         animation_type = scratch.animation_type
         multiwin_enabled = scratch.conf.get_bool("multi")
         if animation_type:
-            animation_commands = []
+            animation_commands: list[tuple[int, int, str]] = []
 
             if scratch.client_info is None or "size" not in scratch.client_info:
                 await self.update_scratch_info(scratch)
@@ -300,14 +300,14 @@ class TransitionsMixin:
                     scratch.client_info,
                     scratch.conf.get_int("margin"),
                 )
-            animation_commands.append([*main_win_position, scratch.full_address])
+            animation_commands.append((*main_win_position, scratch.full_address))
 
             if multiwin_enabled:
                 for address in scratch.extra_addr:
                     off = scratch.meta.extra_positions.get(address)
                     if off:
                         pos = apply_offset(main_win_position, off)
-                        animation_commands.append([*pos, address])
+                        animation_commands.append((*pos, address))
 
             await self.backend.move_windows([(a[2], a[0], a[1]) for a in animation_commands])
 

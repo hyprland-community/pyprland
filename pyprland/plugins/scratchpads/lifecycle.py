@@ -11,6 +11,7 @@ from ...process import create_subprocess
 
 if TYPE_CHECKING:
     import logging
+    from asyncio.subprocess import Process
 
     from ...adapters.proxy import BackendProxy
     from ...common import SharedState
@@ -32,7 +33,7 @@ class LifecycleMixin:
     log: logging.Logger
     backend: BackendProxy
     scratches: ScratchDB
-    procs: dict[str, asyncio.subprocess.Process]
+    procs: dict[str, Process]
     state: SharedState
 
     # Methods provided by the composed class

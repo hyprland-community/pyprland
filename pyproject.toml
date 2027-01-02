@@ -18,6 +18,9 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/hyprland-community/pyprland/"
 
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "fixture-scope"
+
 [project.scripts]
 pypr = "pyprland.command:main"
 pypr-quickstart = "pyprland.quickstart:main"

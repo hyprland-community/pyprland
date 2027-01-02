@@ -271,7 +271,7 @@ class Plugin:
     async def get_clients(
         self,
         mapped: bool = True,
-        workspace: None | str = None,
+        workspace: str | None = None,
         workspace_bl: str | None = None,
     ) -> list[ClientInfo]:
         """Return the client list, optionally returns only mapped clients or from a given workspace.

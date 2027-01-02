@@ -12,7 +12,7 @@ Used by:
 
 import difflib
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, cast, get_args, get_origin
 
@@ -36,7 +36,7 @@ class ConfigField:  # pylint: disable=too-many-instance-attributes
         recommended: Whether the field is recommended (but not required)
         default: Default value if not provided
         description: Human-readable description for error messages
-        choices: List of valid values for enum-like fields
+        choices: Sequence of valid values for enum-like fields
         validator: Custom validator function returning list of error messages
         children: Schema for validating dict values (when field_type is dict).
                   Supports arbitrary nesting depth - children schemas can themselves
@@ -52,7 +52,7 @@ class ConfigField:  # pylint: disable=too-many-instance-attributes
     recommended: bool = False
     default: Any = None
     description: str = ""
-    choices: list[Any | dict[str, Any]] | None = None
+    choices: Sequence[Any | dict[str, Any]] | None = None
     validator: Callable[[Any], list[str]] | None = None
     children: "ConfigItems | None" = None
     children_allow_extra: bool = False

@@ -22,7 +22,7 @@ lint:
     uv run mypy --install-types --non-interactive --check-untyped-defs pyprland
     uv run ruff format pyprland
     uv run ruff check --fix pyprland
-    uv run pylint -E pyprland
+    uv run --all-groups pylint -E pyprland
     uv run flake8 pyprland
     uv run vulture --ignore-names 'event_*,run_*,fromtop,frombottom,fromleft,fromright,instance' pyprland scripts/v_whitelist.py
 
@@ -62,7 +62,7 @@ htmlcov:
     uv run coverage run --source=pyprland -m pytest tests -q
     uv run coverage html
     uv run coverage report
-    xdg-open ./htmlcov/index.html
+    @if command -v xdg-open >/dev/null 2>&1; then xdg-open ./htmlcov/index.html || echo "Could not open the coverage report automatically"; else echo "Coverage report: $(pwd)/htmlcov/index.html"; fi
 
 # Run mypy type checks on pyprland
 types:

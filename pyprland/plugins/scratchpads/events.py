@@ -40,6 +40,9 @@ class EventsMixin:
     last_focused: Scratch | None
 
     # Methods provided by the composed class
+    async def on_reload(self) -> None:
+        """Reload hook; overridden by the composed class."""
+
     def cancel_task(self, uid: str) -> bool:
         """Cancel a running task for a scratchpad."""
         _ = uid

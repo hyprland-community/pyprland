@@ -30,6 +30,10 @@ micro  # unused variable (pyprland/models.py:103)
 HyprlandEvents  # unused class (pyprland/plugins/protocols.py:22)
 NiriEvents  # unused class (pyprland/plugins/protocols.py:105)
 _.has_state  # unused method (pyprland/plugins/scratchpads/lookup.py:33)
+_._wr_float  # dynamically dispatched by _configure_windowrules
+_._wr_workspace  # dynamically dispatched by _configure_windowrules
+_._wr_group  # dynamically dispatched by _configure_windowrules
+_._wr_aspect  # dynamically dispatched by _configure_windowrules
 _scratchpads_extension_m  # unused import (pyprland/plugins/scratchpads/objects.py:19)
 ClientPropGetter  # unused class (pyprland/plugins/scratchpads/objects.py:22)
 recommended  # unused variable (pyprland/validation.py:33)

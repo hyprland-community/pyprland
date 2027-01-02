@@ -13,6 +13,7 @@ __all__ = ["ManagedProcess", "SupervisedProcess", "create_subprocess"]
 
 import asyncio
 import contextlib
+from asyncio.subprocess import Process
 from collections.abc import AsyncIterator, Callable, Coroutine
 from typing import Any
 
@@ -23,7 +24,7 @@ async def create_subprocess(
     *args: str,
     shell: bool = True,
     **kwargs: Any,
-) -> asyncio.subprocess.Process:
+) -> Process:
     """Create a subprocess with default output suppression.
 
     Unless ``--debug`` is active, stdout and stderr default to
@@ -78,7 +79,7 @@ class ManagedProcess:
         Args:
             graceful_timeout: Seconds to wait after SIGTERM before SIGKILL
         """
-        self._proc: asyncio.subprocess.Process | None = None
+        self._proc: Process | None = None
         self._command: str | None = None
         self._graceful_timeout = graceful_timeout
         self._subprocess_kwargs: dict[str, Any] = {}
@@ -99,7 +100,7 @@ class ManagedProcess:
         return self._proc is not None and self._proc.returncode is None
 
     @property
-    def process(self) -> asyncio.subprocess.Process | None:
+    def process(self) -> Process | None:
         """Access underlying process for advanced use (e.g., stdin/stdout)."""
         return self._proc
 

@@ -44,13 +44,6 @@ _DAEMON_STARTUP_TIMEOUT = 5.0
 _DAEMON_POLL_INTERVAL = 0.1
 
 
-def _find_free_port() -> int:
-    """Find an available TCP port."""
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
-
 def _write_lock(port: int) -> None:
     """Write the lock file with our port and PID."""
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)

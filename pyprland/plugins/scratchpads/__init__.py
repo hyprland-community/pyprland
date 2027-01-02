@@ -2,6 +2,7 @@
 
 import asyncio
 import contextlib
+from asyncio.subprocess import Process
 from functools import partial
 from typing import cast
 
@@ -30,7 +31,7 @@ from .windowruleset import WindowRuleSet
 class Extension(LifecycleMixin, EventsMixin, TransitionsMixin, Plugin, environments=[Environment.HYPRLAND, Environment.NIRI]):
     """Makes your applications into dropdowns & togglable popups."""
 
-    procs: dict[str, asyncio.subprocess.Process]
+    procs: dict[str, Process]
     scratches: ScratchDB
 
     workspace = ""  # Currently active workspace
