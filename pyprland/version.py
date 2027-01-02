@@ -1,3 +1,3 @@
 """Package version."""
 
-VERSION = "3.4.6-9"
+VERSION = "3.4.7"
