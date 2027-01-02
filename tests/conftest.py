@@ -302,7 +302,7 @@ def subprocess_shell_mock(mocker):
 
 
 @fixture
-async def server_fixture(monkeypatch, mocker):
+async def server_fixture(monkeypatch, mocker, tmp_path):
     """Handle server setup boilerplate."""
     mocks.hyprctl = AsyncMock(return_value=True)
     mocks.hyprevt = (MockReader(), MockWriter())
@@ -311,6 +311,7 @@ async def server_fixture(monkeypatch, mocker):
 
     monkeypatch.setenv("XDG_RUNTIME_DIR", "/tmp")
     monkeypatch.setenv("HYPRLAND_INSTANCE_SIGNATURE", "/tmp/will_not_be_used/")
+    monkeypatch.setattr("pyprland.pypr_daemon.LOCK", tmp_path / ".pyprland.lock")
 
     monkeypatch.setattr("asyncio.open_unix_connection", mocked_unix_connection)
     monkeypatch.setattr("asyncio.start_unix_server", mocked_unix_server)
